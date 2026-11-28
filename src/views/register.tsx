@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 
 import Link from "@/components/compat/Link";
 import { useMemo, useState } from "react";
@@ -20,6 +21,7 @@ export default function RegisterPage() {
   const [congregationId, setCongregationId] = useState("");
 
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const availableParishes = useMemo(
     () =>
@@ -118,11 +120,13 @@ export default function RegisterPage() {
 
         <form
         action={async (formData) => {
-            await submitRegistrationRequest(formData);
-            setSubmitted(true);
+            const result = await submitRegistrationRequest(formData);
+            setError(result.error);
+            if (result.success) setSubmitted(true);
         }}
         className="glass mt-12 rounded-[2rem] p-8 sm:p-10"
         >
+          {error && <p role="alert" className="mb-6 text-foreground">{error}</p>}
           <div className="grid gap-6 sm:grid-cols-2">
             <label className="block">
               <span className="text-sm font-semibold">
@@ -288,12 +292,12 @@ export default function RegisterPage() {
             administrator.
           </div>
 
-          <button
+          <Button variant="baseline" size="baseline"
             type="submit"
             className="mt-8 w-full rounded-full bg-[#17202a] px-6 py-4 text-sm font-semibold text-white transition hover:opacity-90"
           >
             Submit registration request
-          </button>
+          </Button>
         </form>
 
         <p className="mt-8 text-center text-sm text-[#17202a]/50">

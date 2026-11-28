@@ -1,0 +1,101 @@
+﻿"use server";
+
+import { db } from "@/lib/db";
+import type { UserRole } from "@/lib/types";
+
+export async function submitRegistrationRequest(
+  formData: FormData
+) {
+  const firstName = String(
+    formData.get("firstName") ?? ""
+  ).trim();
+
+  const lastName = String(
+    formData.get("lastName") ?? ""
+  ).trim();
+
+  const email = String(
+    formData.get("email") ?? ""
+  ).trim();
+
+  const requestedRole = String(
+    formData.get("requestedRole") ?? ""
+  ) as UserRole;
+
+  const congregationId = String(
+    formData.get("congregationId") ?? ""
+  );
+
+  if (
+    !firstName ||
+    !lastName ||
+    !email ||
+    !requestedRole ||
+    !congregationId
+  ) {
+    throw new Error(
+      "Please complete all registration fields."
+    );
+  }
+
+  const allowedRoles: UserRole[] = [
+    "pastor",
+    "secretary",
+    "member",
+  ];
+
+  if (!allowedRoles.includes(requestedRole)) {
+    throw new Error("Invalid registration role.");
+  }
+
+  const existingRequest = db
+    .prepare(
+      `
+        SELECT id
+        FROM registration_requests
+        WHERE LOWER(email) = LOWER(?)
+          AND status = 'pending'
+        LIMIT 1
+      `
+    )
+    .get(email) as { id: string } | undefined;
+
+  if (existingRequest) {
+    throw new Error(
+      "A pending registration request already exists for this email."
+    );
+  }
+
+  const id = `registration-${Date.now()}`;
+  const submittedAt = new Date().toISOString();
+
+  db.prepare(
+    `
+      INSERT INTO registration_requests (
+        id,
+        first_name,
+        last_name,
+        email,
+        congregation_id,
+        password_hash,
+        requested_role,
+        status,
+        created_at
+      )
+      VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?)
+    `
+  ).run(
+    id,
+    firstName,
+    lastName,
+    email,
+    congregationId,
+    "",
+    requestedRole,
+    submittedAt
+  );
+
+  return {
+    success: true,
+  };
+}

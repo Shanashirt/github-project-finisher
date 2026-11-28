@@ -1,0 +1,116 @@
+﻿"use server";
+
+import { redirect } from "next/navigation";
+import { promisify } from "node:util";
+import {
+  scrypt as scryptCallback,
+  timingSafeEqual,
+} from "node:crypto";
+
+import { users } from "@/lib/data/users";
+import { members } from "@/lib/data/organisation";
+import { createSession } from "@/lib/auth/session";
+
+const scrypt = promisify(scryptCallback);
+
+export type LoginState = {
+  error: string | null;
+};
+
+export async function login(
+  _previousState: LoginState,
+  formData: FormData
+): Promise<LoginState> {
+  const email = String(
+    formData.get("email") ?? ""
+  ).trim().toLowerCase();
+
+  const password = String(
+    formData.get("password") ?? ""
+  );
+
+  if (!email || !password) {
+    return {
+      error: "Email address and password are required.",
+    };
+  }
+
+  const member = members.find(
+    (item) =>
+      item.email.toLowerCase() === email
+  );
+
+  if (!member) {
+    return {
+      error: "Invalid email address or password.",
+    };
+  }
+
+  const user = users.find(
+    (item) => item.memberId === member.id
+  );
+
+  if (!user) {
+    return {
+      error: "No user account is associated with this email address.",
+    };
+  }
+
+  if (!user.active) {
+    return {
+      error: "This account has not been activated.",
+    };
+  }
+
+  if (!user.passwordHash) {
+    return {
+      error: "This account does not have a password yet.",
+    };
+  }
+
+  const separatorIndex =
+    user.passwordHash.indexOf(":");
+
+  if (separatorIndex === -1) {
+    return {
+      error: "Invalid account password configuration.",
+    };
+  }
+
+  const salt = user.passwordHash.slice(
+    0,
+    separatorIndex
+  );
+
+  const storedHash =
+    user.passwordHash.slice(
+      separatorIndex + 1
+    );
+
+  const derivedKey = (await scrypt(
+    password,
+    salt,
+    64
+  )) as Buffer;
+
+  const storedKey = Buffer.from(
+    storedHash,
+    "hex"
+  );
+
+  if (
+    storedKey.length !== derivedKey.length ||
+    !timingSafeEqual(
+      storedKey,
+      derivedKey
+    )
+  ) {
+    return {
+      error: "Invalid email address or password.",
+    };
+  }
+
+  await createSession(user.id);
+
+  redirect("/member");
+}

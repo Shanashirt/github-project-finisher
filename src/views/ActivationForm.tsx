@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 
 import { useActionState } from "react";
 import {
@@ -82,7 +83,7 @@ export default function ActivationForm({
         />
       </div>
 
-      <button
+      <Button variant="baseline" size="baseline"
         type="submit"
         disabled={isPending}
         className="w-full rounded-full bg-[#17202a] px-6 py-4 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
@@ -90,7 +91,7 @@ export default function ActivationForm({
         {isPending
           ? "Activating..."
           : "Activate account"}
-      </button>
+      </Button>
     </form>
   );
 }

@@ -1,0 +1,89 @@
+"use server";
+import { redirect } from "next/navigation";
+import { promisify } from "node:util";
+import {
+  randomBytes,
+  scrypt as scryptCallback,
+} from "node:crypto";
+import { activationTokens } from "@/lib/data/activation-tokens";
+import { users } from "@/lib/data/users";
+const scrypt = promisify(scryptCallback);
+export type ActivationState = {
+  error: string | null;
+};
+export async function activateAccount(
+  previousState: ActivationState,
+  formData: FormData
+): Promise<ActivationState> {
+  const token = String(
+    formData.get("token") ?? ""
+  ).trim();
+  const password = String(
+    formData.get("password") ?? ""
+  );
+  const confirmPassword = String(
+    formData.get("confirmPassword") ?? ""
+  );
+  if (!token) {
+    return {
+      error: "Activation token is required.",
+    };
+  }
+  if (password.length < 8) {
+    return {
+      error: "Password must contain at least 8 characters.",
+    };
+  }
+  if (password !== confirmPassword) {
+    return {
+      error: "Passwords do not match.",
+    };
+  }
+  const activationToken = activationTokens.find(
+    (item) => item.token === token
+  );
+  if (!activationToken) {
+    return {
+      error: "This activation link is invalid.",
+    };
+  }
+  if (activationToken.used) {
+    return {
+      error: "This activation link has already been used.",
+    };
+  }
+  if (
+    new Date(activationToken.expiresAt).getTime() <=
+    Date.now()
+  ) {
+    return {
+      error: "This activation link has expired.",
+    };
+  }
+  const user = users.find(
+    (item) => item.id === activationToken.userId
+  );
+  if (!user) {
+    return {
+      error: "User account could not be found.",
+    };
+  }
+  if (user.active) {
+    activationToken.used = true;
+    return {
+      error: "This account has already been activated.",
+    };
+  }
+  const salt = randomBytes(16).toString("hex");
+  const derivedKey = (await scrypt(
+    password,
+    salt,
+    64
+  )) as Buffer;
+  const passwordHash =
+    `${salt}:${derivedKey.toString("hex")}`;
+  user.passwordHash = passwordHash;
+  user.active = true;
+  activationToken.used = true;
+  redirect("/login?activated=1");
+}

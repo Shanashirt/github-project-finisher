@@ -1,0 +1,103 @@
+{
+  "baseline": "b4a31f8015d6044a4056699483b480b31cd7fdfe",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "baseline archive",
+      "outcome": "convert",
+      "status": "in_progress",
+      "next_action": "Wire all 20 baseline routes and shared modules"
+    },
+    {
+      "capability": "schema",
+      "source": "baseline SQLite SQL modules",
+      "outcome": "migrate",
+      "status": "blocked",
+      "next_action": "No migrations authorised during M0; recovery and inspected schema required"
+    },
+    {
+      "capability": "records",
+      "source": "offsite SQLite file",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Await recovered SQLite database; do not fabricate rows"
+    },
+    {
+      "capability": "auth identities",
+      "source": "missing user export",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Await recovered identities; no production sign-in verification possible"
+    },
+    {
+      "capability": "authorization",
+      "source": "baseline hard-coded scope and unchecked routes",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Document defects without silently rewriting business rules"
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "public/branding and icon.png",
+      "outcome": "preserve",
+      "status": "in_progress",
+      "next_action": "Verify source and target byte hashes"
+    },
+    {
+      "capability": "external providers",
+      "source": "none detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "No retained provider calls found"
+    },
+    {
+      "capability": "public endpoints",
+      "source": "Next server actions",
+      "outcome": "convert",
+      "status": "blocked",
+      "next_action": "Persisted writes cannot be reproduced without approved database schema"
+    },
+    {
+      "capability": "callbacks",
+      "source": "none detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "webhooks",
+      "source": "none detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "schedules",
+      "source": "none detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "secrets",
+      "source": "NODE_ENV only",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "No provider credentials detected"
+    },
+    {
+      "capability": "cutover",
+      "source": "Git sync target",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "User Git status evidence required; agent cannot verify connected repository"
+    },
+    {
+      "capability": "verification",
+      "source": "20 route parity",
+      "outcome": "verify",
+      "status": "in_progress",
+      "next_action": "Run tests and browser checks; retain blockers separately"
+    }
+  ]
+}

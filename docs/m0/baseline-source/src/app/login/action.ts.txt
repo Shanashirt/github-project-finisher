@@ -1,0 +1,100 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { promisify } from "node:util";
+import {
+  scrypt as scryptCallback,
+  timingSafeEqual,
+} from "node:crypto";
+
+import { users } from "@/lib/data/users";
+import { createSession } from "@/lib/auth/session";
+
+const scrypt = promisify(scryptCallback);
+
+export async function login(formData: FormData) {
+  const userId = String(
+    formData.get("userId") ?? ""
+  ).trim();
+
+  const password = String(
+    formData.get("password") ?? ""
+  );
+
+  if (!userId || !password) {
+    throw new Error(
+      "User ID and password are required."
+    );
+  }
+
+  const user = users.find(
+    (item) =>
+      item.userId.toLowerCase() ===
+      userId.toLowerCase()
+  );
+
+  if (!user) {
+    throw new Error(
+      "Invalid User ID or password."
+    );
+  }
+
+  if (!user.active) {
+    throw new Error(
+      "This account has not been activated."
+    );
+  }
+
+  if (!user.passwordHash) {
+    throw new Error(
+      "This account does not have a password yet."
+    );
+  }
+
+  const separatorIndex =
+    user.passwordHash.indexOf(":");
+
+  if (separatorIndex === -1) {
+    throw new Error(
+      "Invalid account password configuration."
+    );
+  }
+
+  const salt =
+    user.passwordHash.slice(
+      0,
+      separatorIndex
+    );
+
+  const storedHash =
+    user.passwordHash.slice(
+      separatorIndex + 1
+    );
+
+  const derivedKey = (await scrypt(
+    password,
+    salt,
+    64
+  )) as Buffer;
+
+  const storedKey = Buffer.from(
+    storedHash,
+    "hex"
+  );
+
+  if (
+    storedKey.length !== derivedKey.length ||
+    !timingSafeEqual(
+      storedKey,
+      derivedKey
+    )
+  ) {
+    throw new Error(
+      "Invalid User ID or password."
+    );
+  }
+
+  await createSession(user.id);
+
+  redirect("/member");
+}

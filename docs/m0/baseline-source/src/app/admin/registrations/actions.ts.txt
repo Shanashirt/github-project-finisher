@@ -1,0 +1,179 @@
+﻿"use server";
+
+import { revalidatePath } from "next/cache";
+import { db } from "@/lib/db";
+import crypto from "node:crypto";
+
+const adminId = "admin-003";
+const adminCongregationId = "congregation-003";
+
+function generateActivationToken() {
+  return crypto.randomUUID();
+}
+
+export async function reviewRegistrationRequest(formData: FormData) {
+  const requestId = String(formData.get("requestId") ?? "");
+  const decision = String(formData.get("decision") ?? "");
+  const reviewNote = String(formData.get("reviewNote") ?? "").trim();
+
+  if (!requestId) {
+    throw new Error("Registration request ID is required.");
+  }
+
+  if (decision !== "approved" && decision !== "declined") {
+    throw new Error("Invalid registration decision.");
+  }
+
+  const request = db
+    .prepare(`
+      SELECT
+        id,
+        first_name AS firstName,
+        last_name AS lastName,
+        email,
+        congregation_id AS congregationId,
+        requested_role AS requestedRole,
+        status
+      FROM registration_requests
+      WHERE id = ?
+    `)
+    .get(requestId) as
+    | {
+        id: string;
+        firstName: string;
+        lastName: string;
+        email: string;
+        congregationId: string;
+        requestedRole: string;
+        status: string;
+      }
+    | undefined;
+
+  if (!request) {
+    throw new Error("Registration request not found.");
+  }
+
+  if (request.congregationId !== adminCongregationId) {
+    throw new Error(
+      "You are not authorised to review this request."
+    );
+  }
+
+  if (request.status !== "pending") {
+    throw new Error(
+      "This registration request has already been reviewed."
+    );
+  }
+
+  const now = new Date().toISOString();
+
+  db.transaction(() => {
+    if (decision === "declined") {
+      db.prepare(`
+        UPDATE registration_requests
+        SET
+          status = ?,
+          reviewed_by = ?,
+          reviewed_at = ?,
+          review_note = ?
+        WHERE id = ?
+      `).run(
+        "declined",
+        adminId,
+        now,
+        reviewNote || null,
+        requestId
+      );
+
+      return;
+    }
+
+    const memberId = `member-${crypto.randomUUID()}`;
+
+    db.prepare(`
+      INSERT INTO members (
+        id,
+        first_name,
+        last_name,
+        email,
+        congregation_id,
+        created_at
+      )
+      VALUES (?, ?, ?, ?, ?, ?)
+    `).run(
+      memberId,
+      request.firstName,
+      request.lastName,
+      request.email,
+      request.congregationId,
+      now
+    );
+
+    const userId = `user-${crypto.randomUUID()}`;
+
+    db.prepare(`
+      INSERT INTO users (
+        id,
+        email,
+        password_hash,
+        member_id,
+        active,
+        created_at
+      )
+      VALUES (?, ?, ?, ?, ?, ?)
+    `).run(
+      userId,
+      request.email,
+      "",
+      memberId,
+      0,
+      now
+    );
+
+    const token = generateActivationToken();
+    const activationLink = `/activate/${token}`;
+
+    db.prepare(`
+      INSERT INTO activation_tokens (
+        id,
+        user_id,
+        token,
+        expires_at,
+        used,
+        created_at
+      )
+      VALUES (?, ?, ?, ?, ?, ?)
+    `).run(
+      `activation-${crypto.randomUUID()}`,
+      userId,
+      token,
+      new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+      0,
+      now
+    );
+
+    db.prepare(`
+      UPDATE registration_requests
+      SET
+        status = ?,
+        activation_link = ?,
+        reviewed_by = ?,
+        reviewed_at = ?,
+        review_note = ?
+      WHERE id = ?
+    `).run(
+      "approved",
+      activationLink,
+      adminId,
+      now,
+      reviewNote || null,
+      requestId
+    );
+
+    console.log(
+      `[ACTIVATION] ${request.email}: ${activationLink}`
+    );
+  })();
+
+  revalidatePath("/admin/registrations");
+}

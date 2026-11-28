@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import Link from "@/components/compat/Link";
 import type { AdminRegistrationRow } from "@/lib/legacy-store-types";
 import { congregations } from "@/lib/data/organisation";
@@ -7,8 +8,10 @@ const adminCongregationId = "congregation-003";
 
 export default function AdminRegistrationsPage({
   registrationRequests,
+  unavailable,
 }: {
   registrationRequests: AdminRegistrationRow[];
+  unavailable?: boolean;
 }) {
   const congregation = congregations.find(
     (item) => item.id === adminCongregationId
@@ -57,7 +60,9 @@ export default function AdminRegistrationsPage({
           </h2>
 
           <div className="mt-5">
-            {pendingRequests.length === 0 ? (
+            {unavailable ? (
+              <p role="status" className="glass rounded-[2rem] p-10 text-center">Registration records are unavailable while original database recovery is pending.</p>
+            ) : pendingRequests.length === 0 ? (
               <div className="glass rounded-[2rem] p-10 text-center">
                 <p className="text-lg font-semibold">
                   No pending registration requests.
@@ -122,12 +127,12 @@ export default function AdminRegistrationsPage({
                           value="approved"
                         />
 
-                        <button
+                        <Button variant="baseline" size="baseline"
                           type="submit"
                           className="rounded-full bg-[#17202a] px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
                         >
                           Accept
-                        </button>
+                        </Button>
                       </form>
 
                       <form action={reviewRegistrationRequest}>
@@ -149,12 +154,12 @@ export default function AdminRegistrationsPage({
                           value="Registration request declined by congregation administrator."
                         />
 
-                        <button
+                        <Button variant="baseline" size="baseline"
                           type="submit"
                           className="rounded-full border border-[#17202a]/15 bg-white/20 px-6 py-3 text-sm font-semibold text-[#17202a] transition hover:bg-white/40"
                         >
                           Decline
-                        </button>
+                        </Button>
                       </form>
                     </div>
                   </article>

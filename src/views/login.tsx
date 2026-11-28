@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 
 import Link from "@/components/compat/Link";
 import { useActionState } from "react";
@@ -90,13 +91,13 @@ export default function LoginPage() {
               />
             </div>
 
-            <button
+            <Button variant="baseline" size="baseline"
               type="submit"
               disabled={isPending}
               className="w-full rounded-full bg-[#17202a] px-6 py-4 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isPending ? "Signing in..." : "Sign in"}
-            </button>
+            </Button>
           </form>
 
           <p className="mt-6 text-center text-sm text-[#17202a]/50">

@@ -10,6 +10,8 @@ export default function DailyVersePage() {
     dailyVerses.find((item) => item.date === today) ??
     dailyVerses[dailyVerses.length - 1];
 
+  if (!verse) return null;
+
   return (
     <main className="min-h-screen overflow-hidden text-[#17202a]">
       {/* =========================================

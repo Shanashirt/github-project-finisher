@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import Link from "@/components/compat/Link";
 import { useState } from "react";
 const links = [
@@ -30,7 +31,7 @@ export default function MemberNav() {
       </div>
       {/* Mobile Navigation */}
       <div className="md:hidden">
-        <button
+        <Button variant="baseline" size="baseline"
           type="button"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
@@ -40,7 +41,7 @@ export default function MemberNav() {
           <span className="text-[#2a5689]">
             {open ? "✕" : "☰"}
           </span>
-        </button>
+        </Button>
         {open && (
           <div className="glass absolute left-0 right-0 top-16 z-50 rounded-[1.75rem] p-3 shadow-[0_20px_50px_rgba(42,86,137,0.18)]">
             <div className="flex flex-col gap-1">

@@ -1,0 +1,15 @@
+﻿import { db } from "@/lib/db";
+
+export function getUsers() {
+  return db
+    .prepare("SELECT * FROM users ORDER BY created_at DESC")
+    .all();
+}
+
+export function getRegistrationRequests() {
+  return db
+    .prepare(
+      "SELECT * FROM registration_requests ORDER BY created_at DESC"
+    )
+    .all();
+}
