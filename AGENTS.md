@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Foundation conversion
+- Keep route declarations in `src/routes` and preserved presentation modules in `src/components/baseline`; this isolates framework changes from visual changes.
+- Put client-callable server functions in `src/lib`, not `src/server`; import protection excludes the latter from client bundles.
+- Never replace a missing database with in-memory member, registration, or session stores; unavailable integrations must not report successful writes.
+- Preserve unmounted baseline components without adding them to page composition; mounting an unused layout would change the original interface.

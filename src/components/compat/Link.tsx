@@ -1,30 +1,16 @@
-/**
- * M0 compatibility shim for `next/link`.
- * Keeps baseline `<Link href="...">` markup unchanged while routing through
- * TanStack Router. Hash-only and external hrefs render a plain anchor,
- * matching Next.js behaviour for in-page anchors.
- */
+/** Preserve baseline href markup; known pages use type-safe TanStack navigation. */
 import { Link as RouterLink } from "@tanstack/react-router";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
-
-type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
-  href: string;
-  children?: ReactNode;
-};
-
-export default function Link({ href, children, ...rest }: LinkProps) {
-  if (href.startsWith("#") || /^[a-z]+:/i.test(href)) {
-    return (
-      <a href={href} {...rest}>
-        {children}
-      </a>
-    );
-  }
-  const [path, hash] = href.split("#");
-  return (
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    <RouterLink to={path as any} hash={hash} {...rest}>
-      {children}
-    </RouterLink>
-  );
+import { baselinePath } from "@/lib/baseline-routes";
+type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & { href: string; children?: ReactNode };
+export default function Link({ href, children, target, ...rest }: LinkProps) {
+  const targetProps = target === undefined ? {} : { target };
+  const path = baselinePath(href);
+  if (path) return <RouterLink to={path} {...targetProps} {...rest}>{children}</RouterLink>;
+  const activation = /^\/activate\/([^/?#]+)$/.exec(href);
+  const token = activation?.[1];
+  if (token) return <RouterLink to="/activate/$token" params={{ token }} {...targetProps} {...rest}>{children}</RouterLink>;
+  // Hash/external links and known baseline defects (/contact, /worship) stay intact.
+  // No new content route is invented to repair the original's missing targets.
+  return <a href={href} {...targetProps} {...rest}>{children}</a>;
 }

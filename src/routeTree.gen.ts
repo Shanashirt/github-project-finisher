@@ -10,33 +10,287 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AlmanakRouteImport } from './routes/almanak'
+import { Route as AnnouncementsRouteImport } from './routes/announcements'
+import { Route as DailyVerseRouteImport } from './routes/daily-verse'
+import { Route as EventsRouteImport } from './routes/events'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MemberRouteImport } from './routes/member'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as RemindersRouteImport } from './routes/reminders'
+import { Route as SermonsRouteImport } from './routes/sermons'
+import { Route as ActivateTokenRouteImport } from './routes/activate.$token'
+import { Route as AdminRegistrationsRouteImport } from './routes/admin.registrations'
+import { Route as MemberIndexRouteImport } from './routes/member.index'
+import { Route as MemberAlmanakRouteImport } from './routes/member.almanak'
+import { Route as MemberAnnouncementsRouteImport } from './routes/member.announcements'
+import { Route as MemberCongregationRouteImport } from './routes/member.congregation'
+import { Route as MemberDailyVerseRouteImport } from './routes/member.daily-verse'
+import { Route as MemberEventsRouteImport } from './routes/member.events'
+import { Route as MemberRemindersRouteImport } from './routes/member.reminders'
+import { Route as MemberSermonsRouteImport } from './routes/member.sermons'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlmanakRoute = AlmanakRouteImport.update({
+  id: '/almanak',
+  path: '/almanak',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnnouncementsRoute = AnnouncementsRouteImport.update({
+  id: '/announcements',
+  path: '/announcements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DailyVerseRoute = DailyVerseRouteImport.update({
+  id: '/daily-verse',
+  path: '/daily-verse',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsRoute = EventsRouteImport.update({
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MemberRoute = MemberRouteImport.update({
+  id: '/member',
+  path: '/member',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RemindersRoute = RemindersRouteImport.update({
+  id: '/reminders',
+  path: '/reminders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SermonsRoute = SermonsRouteImport.update({
+  id: '/sermons',
+  path: '/sermons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActivateTokenRoute = ActivateTokenRouteImport.update({
+  id: '/activate/$token',
+  path: '/activate/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRegistrationsRoute = AdminRegistrationsRouteImport.update({
+  id: '/admin/registrations',
+  path: '/admin/registrations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MemberIndexRoute = MemberIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MemberRoute,
+} as any)
+const MemberAlmanakRoute = MemberAlmanakRouteImport.update({
+  id: '/almanak',
+  path: '/almanak',
+  getParentRoute: () => MemberRoute,
+} as any)
+const MemberAnnouncementsRoute = MemberAnnouncementsRouteImport.update({
+  id: '/announcements',
+  path: '/announcements',
+  getParentRoute: () => MemberRoute,
+} as any)
+const MemberCongregationRoute = MemberCongregationRouteImport.update({
+  id: '/congregation',
+  path: '/congregation',
+  getParentRoute: () => MemberRoute,
+} as any)
+const MemberDailyVerseRoute = MemberDailyVerseRouteImport.update({
+  id: '/daily-verse',
+  path: '/daily-verse',
+  getParentRoute: () => MemberRoute,
+} as any)
+const MemberEventsRoute = MemberEventsRouteImport.update({
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => MemberRoute,
+} as any)
+const MemberRemindersRoute = MemberRemindersRouteImport.update({
+  id: '/reminders',
+  path: '/reminders',
+  getParentRoute: () => MemberRoute,
+} as any)
+const MemberSermonsRoute = MemberSermonsRouteImport.update({
+  id: '/sermons',
+  path: '/sermons',
+  getParentRoute: () => MemberRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/almanak': typeof AlmanakRoute
+  '/announcements': typeof AnnouncementsRoute
+  '/daily-verse': typeof DailyVerseRoute
+  '/events': typeof EventsRoute
+  '/login': typeof LoginRoute
+  '/member': typeof MemberRouteWithChildren
+  '/register': typeof RegisterRoute
+  '/reminders': typeof RemindersRoute
+  '/sermons': typeof SermonsRoute
+  '/activate/$token': typeof ActivateTokenRoute
+  '/admin/registrations': typeof AdminRegistrationsRoute
+  '/member/almanak': typeof MemberAlmanakRoute
+  '/member/announcements': typeof MemberAnnouncementsRoute
+  '/member/congregation': typeof MemberCongregationRoute
+  '/member/daily-verse': typeof MemberDailyVerseRoute
+  '/member/events': typeof MemberEventsRoute
+  '/member/reminders': typeof MemberRemindersRoute
+  '/member/sermons': typeof MemberSermonsRoute
+  '/member/': typeof MemberIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/almanak': typeof AlmanakRoute
+  '/announcements': typeof AnnouncementsRoute
+  '/daily-verse': typeof DailyVerseRoute
+  '/events': typeof EventsRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/reminders': typeof RemindersRoute
+  '/sermons': typeof SermonsRoute
+  '/activate/$token': typeof ActivateTokenRoute
+  '/admin/registrations': typeof AdminRegistrationsRoute
+  '/member/almanak': typeof MemberAlmanakRoute
+  '/member/announcements': typeof MemberAnnouncementsRoute
+  '/member/congregation': typeof MemberCongregationRoute
+  '/member/daily-verse': typeof MemberDailyVerseRoute
+  '/member/events': typeof MemberEventsRoute
+  '/member/reminders': typeof MemberRemindersRoute
+  '/member/sermons': typeof MemberSermonsRoute
+  '/member': typeof MemberIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/almanak': typeof AlmanakRoute
+  '/announcements': typeof AnnouncementsRoute
+  '/daily-verse': typeof DailyVerseRoute
+  '/events': typeof EventsRoute
+  '/login': typeof LoginRoute
+  '/member': typeof MemberRouteWithChildren
+  '/register': typeof RegisterRoute
+  '/reminders': typeof RemindersRoute
+  '/sermons': typeof SermonsRoute
+  '/activate/$token': typeof ActivateTokenRoute
+  '/admin/registrations': typeof AdminRegistrationsRoute
+  '/member/almanak': typeof MemberAlmanakRoute
+  '/member/announcements': typeof MemberAnnouncementsRoute
+  '/member/congregation': typeof MemberCongregationRoute
+  '/member/daily-verse': typeof MemberDailyVerseRoute
+  '/member/events': typeof MemberEventsRoute
+  '/member/reminders': typeof MemberRemindersRoute
+  '/member/sermons': typeof MemberSermonsRoute
+  '/member/': typeof MemberIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/almanak'
+    | '/announcements'
+    | '/daily-verse'
+    | '/events'
+    | '/login'
+    | '/member'
+    | '/register'
+    | '/reminders'
+    | '/sermons'
+    | '/activate/$token'
+    | '/admin/registrations'
+    | '/member/almanak'
+    | '/member/announcements'
+    | '/member/congregation'
+    | '/member/daily-verse'
+    | '/member/events'
+    | '/member/reminders'
+    | '/member/sermons'
+    | '/member/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/almanak'
+    | '/announcements'
+    | '/daily-verse'
+    | '/events'
+    | '/login'
+    | '/register'
+    | '/reminders'
+    | '/sermons'
+    | '/activate/$token'
+    | '/admin/registrations'
+    | '/member/almanak'
+    | '/member/announcements'
+    | '/member/congregation'
+    | '/member/daily-verse'
+    | '/member/events'
+    | '/member/reminders'
+    | '/member/sermons'
+    | '/member'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/almanak'
+    | '/announcements'
+    | '/daily-verse'
+    | '/events'
+    | '/login'
+    | '/member'
+    | '/register'
+    | '/reminders'
+    | '/sermons'
+    | '/activate/$token'
+    | '/admin/registrations'
+    | '/member/almanak'
+    | '/member/announcements'
+    | '/member/congregation'
+    | '/member/daily-verse'
+    | '/member/events'
+    | '/member/reminders'
+    | '/member/sermons'
+    | '/member/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AlmanakRoute: typeof AlmanakRoute
+  AnnouncementsRoute: typeof AnnouncementsRoute
+  DailyVerseRoute: typeof DailyVerseRoute
+  EventsRoute: typeof EventsRoute
+  LoginRoute: typeof LoginRoute
+  MemberRoute: typeof MemberRouteWithChildren
+  RegisterRoute: typeof RegisterRoute
+  RemindersRoute: typeof RemindersRoute
+  SermonsRoute: typeof SermonsRoute
+  ActivateTokenRoute: typeof ActivateTokenRoute
+  AdminRegistrationsRoute: typeof AdminRegistrationsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +302,188 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/almanak': {
+      id: '/almanak'
+      path: '/almanak'
+      fullPath: '/almanak'
+      preLoaderRoute: typeof AlmanakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/announcements': {
+      id: '/announcements'
+      path: '/announcements'
+      fullPath: '/announcements'
+      preLoaderRoute: typeof AnnouncementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/daily-verse': {
+      id: '/daily-verse'
+      path: '/daily-verse'
+      fullPath: '/daily-verse'
+      preLoaderRoute: typeof DailyVerseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events': {
+      id: '/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/member': {
+      id: '/member'
+      path: '/member'
+      fullPath: '/member'
+      preLoaderRoute: typeof MemberRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reminders': {
+      id: '/reminders'
+      path: '/reminders'
+      fullPath: '/reminders'
+      preLoaderRoute: typeof RemindersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sermons': {
+      id: '/sermons'
+      path: '/sermons'
+      fullPath: '/sermons'
+      preLoaderRoute: typeof SermonsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/activate/$token': {
+      id: '/activate/$token'
+      path: '/activate/$token'
+      fullPath: '/activate/$token'
+      preLoaderRoute: typeof ActivateTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/registrations': {
+      id: '/admin/registrations'
+      path: '/admin/registrations'
+      fullPath: '/admin/registrations'
+      preLoaderRoute: typeof AdminRegistrationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/member/': {
+      id: '/member/'
+      path: '/'
+      fullPath: '/member/'
+      preLoaderRoute: typeof MemberIndexRouteImport
+      parentRoute: typeof MemberRoute
+    }
+    '/member/almanak': {
+      id: '/member/almanak'
+      path: '/almanak'
+      fullPath: '/member/almanak'
+      preLoaderRoute: typeof MemberAlmanakRouteImport
+      parentRoute: typeof MemberRoute
+    }
+    '/member/announcements': {
+      id: '/member/announcements'
+      path: '/announcements'
+      fullPath: '/member/announcements'
+      preLoaderRoute: typeof MemberAnnouncementsRouteImport
+      parentRoute: typeof MemberRoute
+    }
+    '/member/congregation': {
+      id: '/member/congregation'
+      path: '/congregation'
+      fullPath: '/member/congregation'
+      preLoaderRoute: typeof MemberCongregationRouteImport
+      parentRoute: typeof MemberRoute
+    }
+    '/member/daily-verse': {
+      id: '/member/daily-verse'
+      path: '/daily-verse'
+      fullPath: '/member/daily-verse'
+      preLoaderRoute: typeof MemberDailyVerseRouteImport
+      parentRoute: typeof MemberRoute
+    }
+    '/member/events': {
+      id: '/member/events'
+      path: '/events'
+      fullPath: '/member/events'
+      preLoaderRoute: typeof MemberEventsRouteImport
+      parentRoute: typeof MemberRoute
+    }
+    '/member/reminders': {
+      id: '/member/reminders'
+      path: '/reminders'
+      fullPath: '/member/reminders'
+      preLoaderRoute: typeof MemberRemindersRouteImport
+      parentRoute: typeof MemberRoute
+    }
+    '/member/sermons': {
+      id: '/member/sermons'
+      path: '/sermons'
+      fullPath: '/member/sermons'
+      preLoaderRoute: typeof MemberSermonsRouteImport
+      parentRoute: typeof MemberRoute
+    }
   }
 }
 
+interface MemberRouteChildren {
+  MemberAlmanakRoute: typeof MemberAlmanakRoute
+  MemberAnnouncementsRoute: typeof MemberAnnouncementsRoute
+  MemberCongregationRoute: typeof MemberCongregationRoute
+  MemberDailyVerseRoute: typeof MemberDailyVerseRoute
+  MemberEventsRoute: typeof MemberEventsRoute
+  MemberRemindersRoute: typeof MemberRemindersRoute
+  MemberSermonsRoute: typeof MemberSermonsRoute
+  MemberIndexRoute: typeof MemberIndexRoute
+}
+
+const MemberRouteChildren: MemberRouteChildren = {
+  MemberAlmanakRoute: MemberAlmanakRoute,
+  MemberAnnouncementsRoute: MemberAnnouncementsRoute,
+  MemberCongregationRoute: MemberCongregationRoute,
+  MemberDailyVerseRoute: MemberDailyVerseRoute,
+  MemberEventsRoute: MemberEventsRoute,
+  MemberRemindersRoute: MemberRemindersRoute,
+  MemberSermonsRoute: MemberSermonsRoute,
+  MemberIndexRoute: MemberIndexRoute,
+}
+
+const MemberRouteWithChildren =
+  MemberRoute._addFileChildren(MemberRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AlmanakRoute: AlmanakRoute,
+  AnnouncementsRoute: AnnouncementsRoute,
+  DailyVerseRoute: DailyVerseRoute,
+  EventsRoute: EventsRoute,
+  LoginRoute: LoginRoute,
+  MemberRoute: MemberRouteWithChildren,
+  RegisterRoute: RegisterRoute,
+  RemindersRoute: RemindersRoute,
+  SermonsRoute: SermonsRoute,
+  ActivateTokenRoute: ActivateTokenRoute,
+  AdminRegistrationsRoute: AdminRegistrationsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

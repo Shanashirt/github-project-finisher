@@ -1,0 +1,20 @@
+[
+  {
+    "source": "public/branding/Evangelical-Lutheran-Church-in-Southern-Africa-Logo-Vector.jpg",
+    "target": "public/branding/Evangelical-Lutheran-Church-in-Southern-Africa-Logo-Vector.jpg",
+    "sha256": "0c455ad3cbaefece757782233ecfa48a27e78ebe6e13eb92526879d55b1fa16e",
+    "matches": true
+  },
+  {
+    "source": "public/branding/Evangelical_Lutheran_Church_in_Southern_Africa_Logo_Vector.svg_-removebg-preview.png",
+    "target": "public/branding/Evangelical_Lutheran_Church_in_Southern_Africa_Logo_Vector.svg_-removebg-preview.png",
+    "sha256": "2f66a70d813e4d667b5a8a6c44a8627f241cf4fd00a19d1857da13d89512b821",
+    "matches": true
+  },
+  {
+    "source": "src/app/icon.png",
+    "target": "public/icon.png",
+    "sha256": "f9ad315668d37b151125ac07f6c70770732aa26ea25f8af29be114a0323d58dc",
+    "matches": true
+  }
+]

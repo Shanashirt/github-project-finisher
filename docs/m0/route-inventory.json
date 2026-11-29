@@ -1,0 +1,127 @@
+{
+  "commit": "b4a31f8015d6044a4056699483b480b31cd7fdfe",
+  "archive_matches_commit": true,
+  "count": 20,
+  "routes": [
+    {
+      "path": "/about",
+      "source": "src/app/about/page.tsx",
+      "target": "src/routes/about.tsx",
+      "source_sha256": "5a337e19b5aad403be7b16a3ff7f61aa54fbd01a4d2d875e7353e867de856ca3"
+    },
+    {
+      "path": "/activate/$token",
+      "source": "src/app/activate/[token]/page.tsx",
+      "target": "src/routes/activate.$token.tsx",
+      "source_sha256": "1710153c40f75f68291e73134aaadd2128b4cf57b87448636c9c5ffdc383a096"
+    },
+    {
+      "path": "/admin/registrations",
+      "source": "src/app/admin/registrations/page.tsx",
+      "target": "src/routes/admin.registrations.tsx",
+      "source_sha256": "c5e090480e81256108716ec21d51264d9b467825ada35d1489361d7b35be9b8f"
+    },
+    {
+      "path": "/almanak",
+      "source": "src/app/almanak/page.tsx",
+      "target": "src/routes/almanak.tsx",
+      "source_sha256": "8107f422b9d24a1f1fea913c77075a26f4d307a606640b5a50458908a16880e4"
+    },
+    {
+      "path": "/announcements",
+      "source": "src/app/announcements/page.tsx",
+      "target": "src/routes/announcements.tsx",
+      "source_sha256": "a842869cdea9c149d23a7a6eaa95c3db4e66a36237a24570dbb37adaeff86587"
+    },
+    {
+      "path": "/daily-verse",
+      "source": "src/app/daily-verse/page.tsx",
+      "target": "src/routes/daily-verse.tsx",
+      "source_sha256": "609671a058856793c33429c5f348e89d0407dca9dfa01a3f684a74b6a67c165b"
+    },
+    {
+      "path": "/events",
+      "source": "src/app/events/page.tsx",
+      "target": "src/routes/events.tsx",
+      "source_sha256": "60f08a5b7f2fd8a2c44736ae949a253e30480f9738f3cdf40681f5070a1b63cc"
+    },
+    {
+      "path": "/login",
+      "source": "src/app/login/page.tsx",
+      "target": "src/routes/login.tsx",
+      "source_sha256": "c63f06ae1f2e55d298a897b7fdf9e38143eac3e1b77ab2f1ce8e1cfa30cdc438"
+    },
+    {
+      "path": "/member/almanak",
+      "source": "src/app/member/almanak/page.tsx",
+      "target": "src/routes/member.almanak.tsx",
+      "source_sha256": "8107f422b9d24a1f1fea913c77075a26f4d307a606640b5a50458908a16880e4"
+    },
+    {
+      "path": "/member/announcements",
+      "source": "src/app/member/announcements/page.tsx",
+      "target": "src/routes/member.announcements.tsx",
+      "source_sha256": "a842869cdea9c149d23a7a6eaa95c3db4e66a36237a24570dbb37adaeff86587"
+    },
+    {
+      "path": "/member/congregation",
+      "source": "src/app/member/congregation/page.tsx",
+      "target": "src/routes/member.congregation.tsx",
+      "source_sha256": "027596e9768b3887eaa7c8b98d1fac1957b2dfc367b5d5e0a079380c4b24cf41"
+    },
+    {
+      "path": "/member/daily-verse",
+      "source": "src/app/member/daily-verse/page.tsx",
+      "target": "src/routes/member.daily-verse.tsx",
+      "source_sha256": "609671a058856793c33429c5f348e89d0407dca9dfa01a3f684a74b6a67c165b"
+    },
+    {
+      "path": "/member/events",
+      "source": "src/app/member/events/page.tsx",
+      "target": "src/routes/member.events.tsx",
+      "source_sha256": "60f08a5b7f2fd8a2c44736ae949a253e30480f9738f3cdf40681f5070a1b63cc"
+    },
+    {
+      "path": "/member",
+      "source": "src/app/member/page.tsx",
+      "target": "src/routes/member.index.tsx",
+      "source_sha256": "6201f44d27c17e871c53ea4306a70cf8eefd8f9d3449a719392b562fd6d20bd9"
+    },
+    {
+      "path": "/member/reminders",
+      "source": "src/app/member/reminders/page.tsx",
+      "target": "src/routes/member.reminders.tsx",
+      "source_sha256": "db45c29726b43634d8e715358a19a570e7da5d2fc230e7e52fa635489214c749"
+    },
+    {
+      "path": "/member/sermons",
+      "source": "src/app/member/sermons/page.tsx",
+      "target": "src/routes/member.sermons.tsx",
+      "source_sha256": "135dc138961db5464135c177b35b18db3af4ef66d83b2bdc9c89b4aea0da0f7e"
+    },
+    {
+      "path": "/",
+      "source": "src/app/page.tsx",
+      "target": "src/routes/index.tsx",
+      "source_sha256": "757ef0151aaf891fde6c97cda5bc3462d271a06824df671622ed009651115e2e"
+    },
+    {
+      "path": "/register",
+      "source": "src/app/register/page.tsx",
+      "target": "src/routes/register.tsx",
+      "source_sha256": "f70d26ee03491180b38828e48037c1d23bc83f5aa9283fe0c8626afa363a290d"
+    },
+    {
+      "path": "/reminders",
+      "source": "src/app/reminders/page.tsx",
+      "target": "src/routes/reminders.tsx",
+      "source_sha256": "db45c29726b43634d8e715358a19a570e7da5d2fc230e7e52fa635489214c749"
+    },
+    {
+      "path": "/sermons",
+      "source": "src/app/sermons/page.tsx",
+      "target": "src/routes/sermons.tsx",
+      "source_sha256": "135dc138961db5464135c177b35b18db3af4ef66d83b2bdc9c89b4aea0da0f7e"
+    }
+  ]
+}

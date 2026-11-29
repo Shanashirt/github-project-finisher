@@ -1,16 +1,7 @@
 import { Button } from "@/components/ui/button";
 import Link from "@/components/compat/Link";
 import { useState } from "react";
-const links = [
-  { label: "Dashboard", href: "/member" },
-  { label: "My Congregation", href: "/member/congregation" },
-  { label: "Events", href: "/member/events" },
-  { label: "Sermons", href: "/member/sermons" },
-  { label: "Announcements", href: "/member/announcements" },
-  { label: "Daily Verse", href: "/member/daily-verse" },
-  { label: "Almanak", href: "/member/almanak" },
-  { label: "Reminders", href: "/member/reminders" },
-];
+import { memberNavigation as links } from "@/lib/baseline-routes";
 export default function MemberNav() {
   const [open, setOpen] = useState(false);
   return (
