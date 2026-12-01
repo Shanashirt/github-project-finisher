@@ -1,0 +1,580 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "vp": "desktop",
+      "status": 200,
+      "title": "Home | ELCSA Nyezane Parish",
+      "h1": [
+        "Welcome toNyezane Parish."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/about",
+      "vp": "desktop",
+      "status": 200,
+      "title": "About | ELCSA Nyezane Parish",
+      "h1": [
+        "A place to belong,believe and become."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/almanak",
+      "vp": "desktop",
+      "status": 200,
+      "title": "Almanak | ELCSA Nyezane Parish",
+      "h1": [
+        "Plan,worship and gather."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/announcements",
+      "vp": "desktop",
+      "status": 200,
+      "title": "Announcements | ELCSA Nyezane Parish",
+      "h1": [
+        "Know what'shappening."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/daily-verse",
+      "vp": "desktop",
+      "status": 200,
+      "title": "Daily Verse | ELCSA Nyezane Parish",
+      "h1": [
+        "Dailyverse."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/events",
+      "vp": "desktop",
+      "status": 200,
+      "title": "Events | ELCSA Nyezane Parish",
+      "h1": [
+        "Gather,worship and connect."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/reminders",
+      "vp": "desktop",
+      "status": 200,
+      "title": "Reminders | ELCSA Nyezane Parish",
+      "h1": [
+        "Remember,stay connected."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/sermons",
+      "vp": "desktop",
+      "status": 200,
+      "title": "Sermons | ELCSA Nyezane Parish",
+      "h1": [
+        "Listen,reflect and grow."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/login",
+      "vp": "desktop",
+      "status": 200,
+      "title": "Sign In | ELCSA Nyezane Parish",
+      "h1": [
+        "Sign in."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/register",
+      "vp": "desktop",
+      "status": 200,
+      "title": "Registration | ELCSA Nyezane Parish",
+      "h1": [
+        "Request an account."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/activate/verification-only",
+      "vp": "desktop",
+      "status": 200,
+      "title": "Account Activation | ELCSA Nyezane Parish",
+      "h1": [
+        "Invalid activation link."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/admin/registrations",
+      "vp": "desktop",
+      "status": 200,
+      "title": "Registration Administration | ELCSA Nyezane Parish",
+      "h1": [
+        "Registration requests."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/member",
+      "vp": "desktop",
+      "status": 200,
+      "title": "Member Dashboard | ELCSA Nyezane Parish",
+      "h1": [],
+      "overflow": false
+    },
+    {
+      "path": "/member/congregation",
+      "vp": "desktop",
+      "status": 200,
+      "title": "My Congregation | ELCSA Nyezane Parish",
+      "h1": [],
+      "overflow": false
+    },
+    {
+      "path": "/member/events",
+      "vp": "desktop",
+      "status": 200,
+      "title": "Member Events | ELCSA Nyezane Parish",
+      "h1": [
+        "Gather,worship and connect."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/member/sermons",
+      "vp": "desktop",
+      "status": 200,
+      "title": "Member Sermons | ELCSA Nyezane Parish",
+      "h1": [
+        "Listen,reflect and grow."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/member/announcements",
+      "vp": "desktop",
+      "status": 200,
+      "title": "Member Announcements | ELCSA Nyezane Parish",
+      "h1": [
+        "Know what'shappening."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/member/daily-verse",
+      "vp": "desktop",
+      "status": 200,
+      "title": "Member Daily Verse | ELCSA Nyezane Parish",
+      "h1": [
+        "Dailyverse."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/member/almanak",
+      "vp": "desktop",
+      "status": 200,
+      "title": "Member Almanak | ELCSA Nyezane Parish",
+      "h1": [
+        "Plan,worship and gather."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/member/reminders",
+      "vp": "desktop",
+      "status": 200,
+      "title": "Member Reminders | ELCSA Nyezane Parish",
+      "h1": [
+        "Remember,stay connected."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "vp": "mobile",
+      "status": 200,
+      "title": "Home | ELCSA Nyezane Parish",
+      "h1": [
+        "Welcome toNyezane Parish."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/about",
+      "vp": "mobile",
+      "status": 200,
+      "title": "About | ELCSA Nyezane Parish",
+      "h1": [
+        "A place to belong,believe and become."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/almanak",
+      "vp": "mobile",
+      "status": 200,
+      "title": "Almanak | ELCSA Nyezane Parish",
+      "h1": [
+        "Plan,worship and gather."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/announcements",
+      "vp": "mobile",
+      "status": 200,
+      "title": "Announcements | ELCSA Nyezane Parish",
+      "h1": [
+        "Know what'shappening."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/daily-verse",
+      "vp": "mobile",
+      "status": 200,
+      "title": "Daily Verse | ELCSA Nyezane Parish",
+      "h1": [
+        "Dailyverse."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/events",
+      "vp": "mobile",
+      "status": 200,
+      "title": "Events | ELCSA Nyezane Parish",
+      "h1": [
+        "Gather,worship and connect."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/reminders",
+      "vp": "mobile",
+      "status": 200,
+      "title": "Reminders | ELCSA Nyezane Parish",
+      "h1": [
+        "Remember,stay connected."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/sermons",
+      "vp": "mobile",
+      "status": 200,
+      "title": "Sermons | ELCSA Nyezane Parish",
+      "h1": [
+        "Listen,reflect and grow."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/login",
+      "vp": "mobile",
+      "status": 200,
+      "title": "Sign In | ELCSA Nyezane Parish",
+      "h1": [
+        "Sign in."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/register",
+      "vp": "mobile",
+      "status": 200,
+      "title": "Registration | ELCSA Nyezane Parish",
+      "h1": [
+        "Request an account."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/activate/verification-only",
+      "vp": "mobile",
+      "status": 200,
+      "title": "Account Activation | ELCSA Nyezane Parish",
+      "h1": [
+        "Invalid activation link."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/admin/registrations",
+      "vp": "mobile",
+      "status": 200,
+      "title": "Registration Administration | ELCSA Nyezane Parish",
+      "h1": [
+        "Registration requests."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/member",
+      "vp": "mobile",
+      "status": 200,
+      "title": "Member Dashboard | ELCSA Nyezane Parish",
+      "h1": [],
+      "overflow": false
+    },
+    {
+      "path": "/member/congregation",
+      "vp": "mobile",
+      "status": 200,
+      "title": "My Congregation | ELCSA Nyezane Parish",
+      "h1": [],
+      "overflow": false
+    },
+    {
+      "path": "/member/events",
+      "vp": "mobile",
+      "status": 200,
+      "title": "Member Events | ELCSA Nyezane Parish",
+      "h1": [
+        "Gather,worship and connect."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/member/sermons",
+      "vp": "mobile",
+      "status": 200,
+      "title": "Member Sermons | ELCSA Nyezane Parish",
+      "h1": [
+        "Listen,reflect and grow."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/member/announcements",
+      "vp": "mobile",
+      "status": 200,
+      "title": "Member Announcements | ELCSA Nyezane Parish",
+      "h1": [
+        "Know what'shappening."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/member/daily-verse",
+      "vp": "mobile",
+      "status": 200,
+      "title": "Member Daily Verse | ELCSA Nyezane Parish",
+      "h1": [
+        "Dailyverse."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/member/almanak",
+      "vp": "mobile",
+      "status": 200,
+      "title": "Member Almanak | ELCSA Nyezane Parish",
+      "h1": [
+        "Plan,worship and gather."
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/member/reminders",
+      "vp": "mobile",
+      "status": 200,
+      "title": "Member Reminders | ELCSA Nyezane Parish",
+      "h1": [
+        "Remember,stay connected."
+      ],
+      "overflow": false
+    }
+  ],
+  "visual": [
+    {
+      "path": "/",
+      "vp": "desktop",
+      "mean_diff": 0.075,
+      "px_over10": 0.0009
+    },
+    {
+      "path": "/about",
+      "vp": "desktop",
+      "mean_diff": 0.0,
+      "px_over10": 0.0
+    },
+    {
+      "path": "/events",
+      "vp": "desktop",
+      "mean_diff": 0.0,
+      "px_over10": 0.0
+    },
+    {
+      "path": "/sermons",
+      "vp": "desktop",
+      "mean_diff": 0.0,
+      "px_over10": 0.0
+    },
+    {
+      "path": "/announcements",
+      "vp": "desktop",
+      "mean_diff": 0.0,
+      "px_over10": 0.0
+    },
+    {
+      "path": "/daily-verse",
+      "vp": "desktop",
+      "mean_diff": 0.761,
+      "px_over10": 0.0067
+    },
+    {
+      "path": "/almanak",
+      "vp": "desktop",
+      "mean_diff": 0.0,
+      "px_over10": 0.0
+    },
+    {
+      "path": "/reminders",
+      "vp": "desktop",
+      "mean_diff": 0.0,
+      "px_over10": 0.0
+    },
+    {
+      "path": "/member/events",
+      "vp": "desktop",
+      "mean_diff": 0.0,
+      "px_over10": 0.0
+    },
+    {
+      "path": "/member/sermons",
+      "vp": "desktop",
+      "mean_diff": 0.0,
+      "px_over10": 0.0
+    },
+    {
+      "path": "/member/announcements",
+      "vp": "desktop",
+      "mean_diff": 0.0,
+      "px_over10": 0.0
+    },
+    {
+      "path": "/member/daily-verse",
+      "vp": "desktop",
+      "mean_diff": 0.761,
+      "px_over10": 0.0067
+    },
+    {
+      "path": "/member/almanak",
+      "vp": "desktop",
+      "mean_diff": 0.0,
+      "px_over10": 0.0
+    },
+    {
+      "path": "/member/reminders",
+      "vp": "desktop",
+      "mean_diff": 0.0,
+      "px_over10": 0.0
+    },
+    {
+      "path": "/",
+      "vp": "mobile",
+      "mean_diff": 0.682,
+      "px_over10": 0.0083
+    },
+    {
+      "path": "/about",
+      "vp": "mobile",
+      "mean_diff": 0.167,
+      "px_over10": 0.003
+    },
+    {
+      "path": "/events",
+      "vp": "mobile",
+      "mean_diff": 0.167,
+      "px_over10": 0.003
+    },
+    {
+      "path": "/sermons",
+      "vp": "mobile",
+      "mean_diff": 0.167,
+      "px_over10": 0.003
+    },
+    {
+      "path": "/announcements",
+      "vp": "mobile",
+      "mean_diff": 0.167,
+      "px_over10": 0.003
+    },
+    {
+      "path": "/daily-verse",
+      "vp": "mobile",
+      "mean_diff": 0.167,
+      "px_over10": 0.003
+    },
+    {
+      "path": "/almanak",
+      "vp": "mobile",
+      "mean_diff": 0.167,
+      "px_over10": 0.003
+    },
+    {
+      "path": "/reminders",
+      "vp": "mobile",
+      "mean_diff": 0.167,
+      "px_over10": 0.003
+    },
+    {
+      "path": "/member/events",
+      "vp": "mobile",
+      "mean_diff": 0.167,
+      "px_over10": 0.003
+    },
+    {
+      "path": "/member/sermons",
+      "vp": "mobile",
+      "mean_diff": 0.167,
+      "px_over10": 0.003
+    },
+    {
+      "path": "/member/announcements",
+      "vp": "mobile",
+      "mean_diff": 0.167,
+      "px_over10": 0.003
+    },
+    {
+      "path": "/member/daily-verse",
+      "vp": "mobile",
+      "mean_diff": 0.167,
+      "px_over10": 0.003
+    },
+    {
+      "path": "/member/almanak",
+      "vp": "mobile",
+      "mean_diff": 0.167,
+      "px_over10": 0.003
+    },
+    {
+      "path": "/member/reminders",
+      "vp": "mobile",
+      "mean_diff": 0.167,
+      "px_over10": 0.003
+    }
+  ],
+  "flows": {
+    "parish_disabled_until_diocese": true,
+    "registration_desktop": "Registration services are unavailable while the original database connection is pending. Your details have not been saved.",
+    "registration_false_success_desktop": 0,
+    "sign_in_desktop": "Sign-in failed\n\nSign-in is unavailable while existing account recovery is pending.",
+    "sign_in_stayed_on_login_desktop": true,
+    "mobile_menu_opens": true,
+    "mobile_menu_navigates": true,
+    "registration_mobile": "Registration services are unavailable while the original database connection is pending. Your details have not been saved.",
+    "registration_false_success_mobile": 0,
+    "sign_in_mobile": "Sign-in failed\n\nSign-in is unavailable while existing account recovery is pending.",
+    "sign_in_stayed_on_login_mobile": true
+  },
+  "errors": []
+}

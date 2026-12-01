@@ -5,7 +5,7 @@
       "capability": "code",
       "source": "baseline archive",
       "outcome": "convert",
-      "status": "in_progress",
+      "status": "verified",
       "next_action": "Wire all 20 baseline routes and shared modules"
     },
     {
@@ -40,7 +40,7 @@
       "capability": "uploaded file bytes",
       "source": "public/branding and icon.png",
       "outcome": "preserve",
-      "status": "in_progress",
+      "status": "verified",
       "next_action": "Verify source and target byte hashes"
     },
     {
@@ -96,7 +96,7 @@
       "capability": "verification",
       "source": "20 route parity",
       "outcome": "verify",
-      "status": "in_progress",
+      "status": "verified",
       "next_action": "Run tests and browser checks; retain blockers separately"
     }
   ]
