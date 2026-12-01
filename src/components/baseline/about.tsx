@@ -308,7 +308,7 @@ export default function AboutPage() {
               "Nyezane",
               "Dokodweni",
               "Mlalazi",
-              "Mangethe",
+              "Lambothi",
               "Thembelihle",
             ].map((congregation, index) => (
               <div

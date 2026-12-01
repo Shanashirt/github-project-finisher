@@ -45,7 +45,7 @@ export const congregations: Congregation[] = [
   },
   {
     id: "congregation-006",
-    name: "Mangethe",
+    name: "Lambothi",
     parishId: "parish-001",
   },
   {
