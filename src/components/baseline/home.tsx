@@ -1,3 +1,4 @@
+import PublicHeader from "@/components/navigation/PublicHeader";
 import Link from "@/components/compat/Link";
 import JesusJourney from "@/components/journey/JesusJourney";
 
@@ -59,129 +60,7 @@ export default function Home() {
           NAVIGATION
           ========================================= */}
 
-      <header className="absolute inset-x-0 top-0 z-50">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-8">
-
-          {/* Brand */}
-          <Link
-            href="/"
-            className="text-lg font-semibold tracking-tight text-[#17202a]"
-          >
-            ELCSA
-            <span className="ml-2 font-normal text-[#17202a]/50">
-              NYEZANE PARISH
-            </span>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-8 text-sm font-medium text-[#17202a]/65 md:flex">
-            <Link
-  href="/about"
-  className="transition hover:text-[#17202a]"
->
-  About
-</Link>
-            <Link
-              href="/worship"
-              className="transition hover:text-[#17202a]"
-            >
-              Worship
-            </Link>
-
-            <a
-              className="transition hover:text-[#17202a]"
-              href="#events"
-            >
-              Events
-            </a>
-
-            <a
-              className="transition hover:text-[#17202a]"
-              href="#sermons"
-            >
-              Sermons
-            </a>
-
-            <a
-              className="transition hover:text-[#17202a]"
-              href="#contact"
-            >
-              Contact
-            </a>
-          </nav>
-
-          {/* Desktop CTA */}
-          <Link
-            href="/login"
-            className="glass hidden rounded-full px-5 py-2.5 text-sm font-semibold text-[#17202a] md:block"
-          >
-            Login / Register
-          </Link>
-
-          {/* Mobile Navigation */}
-          <details className="relative md:hidden">
-            <summary
-              className="glass flex cursor-pointer list-none items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-[#17202a] [&::-webkit-details-marker]:hidden"
-            >
-              Menu
-              <span className="text-[#2a5689]">☰</span>
-            </summary>
-
-            {/* Mobile Glass Menu */}
-            <div className="absolute right-0 top-14 w-64 rounded-[1.75rem] border border-white/50 bg-white/25 p-3 shadow-[0_20px_50px_rgba(42,86,137,0.18)] backdrop-blur-[24px]">
-
-              <nav className="flex flex-col gap-1">
-
-                <Link
-                   href="/about"
-                  className="rounded-2xl px-5 py-3.5 text-sm font-medium text-[#17202a] transition hover:bg-white/25"
-                >
-                  About
-                </Link>
-
-                <a
-                  href="#worship"
-                  className="rounded-2xl px-5 py-3.5 text-sm font-medium text-[#17202a] transition hover:bg-white/25"
-                >
-                  Worship
-                </a>
-
-                <a
-                  href="#events"
-                  className="rounded-2xl px-5 py-3.5 text-sm font-medium text-[#17202a] transition hover:bg-white/25"
-                >
-                  Events
-                </a>
-
-                <a
-                  href="#sermons"
-                  className="rounded-2xl px-5 py-3.5 text-sm font-medium text-[#17202a] transition hover:bg-white/25"
-                >
-                  Sermons
-                </a>
-
-                <a
-                  href="#contact"
-                  className="rounded-2xl px-5 py-3.5 text-sm font-medium text-[#17202a] transition hover:bg-white/25"
-                >
-                  Contact
-                </a>
-
-                <div className="my-2 h-px bg-white/30" />
-
-                <a
-                  href="#contact"
-                  className="glass rounded-2xl px-5 py-3.5 text-center text-sm font-semibold text-[#17202a]"
-                >
-                  Join our community
-                </a>
-
-              </nav>
-            </div>
-          </details>
-
-        </div>
-      </header>
+      <PublicHeader />
 
 
       {/* =========================================
@@ -225,8 +104,8 @@ export default function Home() {
               {/* Hero Links */}
               <div className="mt-10 grid max-w-2xl gap-3 sm:grid-cols-3">
 
-                <a
-                  href="#worship"
+                <Link
+                  href="/worship"
                   className="glass group rounded-[1.35rem] px-5 py-4 text-center text-sm font-semibold text-[#17202a]"
                 >
                   <span>Worship</span>
@@ -234,7 +113,7 @@ export default function Home() {
                   <span className="ml-1 text-[#2a5689] transition-transform duration-300 group-hover:translate-x-1">
                     →
                   </span>
-                </a>
+                </Link>
 
                 <Link
                   href="/sermons"
@@ -247,8 +126,8 @@ export default function Home() {
                   </span>
                 </Link>
 
-                <a
-                  href="#events"
+                <Link
+                  href="/events"
                   className="glass group rounded-[1.35rem] px-5 py-4 text-center text-sm font-semibold text-[#17202a]"
                 >
                   <span>Events</span>
@@ -256,7 +135,7 @@ export default function Home() {
                   <span className="ml-1 text-[#2a5689] transition-transform duration-300 group-hover:translate-x-1">
                     →
                   </span>
-                </a>
+                </Link>
 
               </div>
             </div>

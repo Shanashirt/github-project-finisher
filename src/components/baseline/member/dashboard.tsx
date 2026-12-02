@@ -1,4 +1,3 @@
-import MemberNav from "@/components/member/MemberNav";
 import Link from "@/components/compat/Link";
 import { getMemberOrganisation } from "@/lib/organisation";
 import type { Member } from "@/lib/types";
@@ -31,12 +30,8 @@ export default function MemberPage({
   } = organisation;
 
   return (
-    <main className="min-h-screen overflow-hidden px-6 py-12 text-[#17202a] lg:px-8">
+    <main className="min-h-screen overflow-hidden px-6 pb-12 pt-24 text-[#17202a] lg:px-8">
       <div className="mx-auto max-w-7xl">
-
-        <div className="mt-8">
-          <MemberNav />
-        </div>
 
         {/* Header */}
         <div className="mt-8 flex flex-col justify-between gap-6 md:flex-row md:items-center">

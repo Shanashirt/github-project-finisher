@@ -1,2 +1,6 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
-export const Route = createFileRoute("/member")({ component: Outlet });
+import MemberHeader from "@/components/navigation/MemberHeader";
+export const Route = createFileRoute("/member")({ component: MemberShell });
+function MemberShell() {
+  return (<><MemberHeader /><Outlet /></>);
+}

@@ -1,5 +1,4 @@
 import Link from "@/components/compat/Link";
-import MemberNav from "@/components/member/MemberNav";
 import type { Member } from "@/lib/types";
 import { getMemberOrganisation } from "@/lib/organisation";
 
@@ -31,10 +30,9 @@ export default function MemberCongregationPage({
   } = organisation;
 
   return (
-    <main className="min-h-screen px-6 py-12 text-[#17202a]">
+    <main className="min-h-screen px-6 pb-12 pt-24 text-[#17202a]">
       <div className="mx-auto max-w-7xl">
 
-        <MemberNav />
 
         <div className="mt-10">
           <Link
