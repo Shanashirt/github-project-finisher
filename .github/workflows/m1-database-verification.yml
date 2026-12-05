@@ -1,0 +1,82 @@
+name: M1 database verification (isolated PostgreSQL 17.12)
+
+# Independent test evidence only. This workflow never connects to the live
+# database and never runs the rollback script.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "database/verification/**"
+      - "tests/m1_regression_suite.sql"
+      - "tests/test_m1_concurrency.py"
+      - ".github/workflows/m1-database-verification.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17.12
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify artefact checksums
+        run: sha256sum --check --strict database/verification/SHA256SUMS
+
+      - name: Confirm server version is 17.12
+        run: |
+          v=$(psql -d postgres -tAc "SHOW server_version")
+          echo "server_version=$v"
+          case "$v" in 17.12*) ;; *) echo "Expected PostgreSQL 17.12"; exit 1;; esac
+
+      - name: Create client roles (anon, authenticated)
+        run: |
+          psql -v ON_ERROR_STOP=1 -d postgres <<'SQL'
+          CREATE ROLE anon NOLOGIN;
+          CREATE ROLE authenticated NOLOGIN;
+          SQL
+
+      - name: Regression suite on a fresh disposable database
+        run: |
+          psql -v ON_ERROR_STOP=1 -d postgres -c "CREATE DATABASE m1_regression"
+          psql -v ON_ERROR_STOP=1 -d m1_regression -c "GRANT USAGE ON SCHEMA public TO anon, authenticated"
+          psql -v ON_ERROR_STOP=1 -d m1_regression -c "SHOW plpgsql.check_asserts" || true
+          psql -v ON_ERROR_STOP=1 -d m1_regression -f database/verification/m1_core_schema.sql
+          psql -v ON_ERROR_STOP=1 -d m1_regression -f tests/m1_regression_suite.sql
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install psycopg2
+        run: pip install psycopg2-binary==2.9.10
+
+      - name: Concurrency harness on a separate fresh disposable database
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/m1_concurrency
+        run: |
+          psql -v ON_ERROR_STOP=1 -d postgres -c "CREATE DATABASE m1_concurrency"
+          psql -v ON_ERROR_STOP=1 -d m1_concurrency -c "GRANT USAGE ON SCHEMA public TO anon, authenticated"
+          psql -v ON_ERROR_STOP=1 -d m1_concurrency -f database/verification/m1_core_schema.sql
+          python tests/test_m1_concurrency.py
